@@ -1,12 +1,11 @@
 package com.github.telvarost.misctweaks.mixin;
 
 import com.github.telvarost.misctweaks.Config;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.LeavesBlockItem;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LeavesBlockItem.class)
 public class LeavesItemMixin extends BlockItem {
@@ -17,14 +16,16 @@ public class LeavesItemMixin extends BlockItem {
     }
 
 
-    @Inject(
+    @ModifyReturnValue(
             method = "getPlacementMetadata",
-            at = @At("RETURN"),
-            cancellable = true
+            at = @At("RETURN")
     )
-    public void miscTweaks_getMetaData(int i, CallbackInfoReturnable<Integer> cir) {
+    public int miscTweaks_getMetaData(int original) {
         if (Config.config.FLORA_CONFIG.enablePlayerPlacedLeafPersistence) {
-            cir.setReturnValue(i | 0x4);
+            /* 0x4 makes the leaves persistent, removing 0x8 takes away the initial decay region */
+            return ((original | 0x4) & ~0x8);
+        } else {
+            return original;
         }
     }
 }
