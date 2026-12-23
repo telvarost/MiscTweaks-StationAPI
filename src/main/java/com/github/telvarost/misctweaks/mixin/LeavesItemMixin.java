@@ -1,5 +1,6 @@
 package com.github.telvarost.misctweaks.mixin;
 
+import com.github.telvarost.misctweaks.Config;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.LeavesBlockItem;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,6 +23,8 @@ public class LeavesItemMixin extends BlockItem {
             cancellable = true
     )
     public void miscTweaks_getMetaData(int i, CallbackInfoReturnable<Integer> cir) {
-        cir.setReturnValue(i | 0x4);
+        if (Config.config.FLORA_CONFIG.enablePlayerPlacedLeafPersistence) {
+            cir.setReturnValue(i | 0x4);
+        }
     }
 }
