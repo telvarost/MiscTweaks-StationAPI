@@ -13,15 +13,10 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(TallPlantBlock.class)
-class TallGrassMixin extends PlantBlock {
+public abstract class TallPlantBlockMixin extends PlantBlock {
 
-    public TallGrassMixin(int i, int j) {
-        super(i, j);
-    }
-
-    @Override
-    public void onPlaced(World arg, int i, int j, int k) {
-        arg.setBlockMeta(i, j, k, 1);
+    public TallPlantBlockMixin(int id, int textureId) {
+        super(id, textureId);
     }
 
     @Override

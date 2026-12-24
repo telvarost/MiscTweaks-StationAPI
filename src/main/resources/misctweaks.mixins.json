@@ -28,7 +28,7 @@
     "PrimedTntMixin",
     "SignBlockEntityMixin",
     "SnowballEntityMixin",
-    "TallGrassMixin",
+    "TallPlantBlockMixin",
     "TrapdoorBlockMixin",
     "ZombieMixin",
     "ZombiePigmanMixin",
