@@ -13,6 +13,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ShearsItem;
 import net.minecraft.world.World;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,6 +26,18 @@ public class ItemBaseMixin {
     @Shadow public static Item FEATHER;
     @Shadow public static Item SLIMEBALL;
     @Shadow public static ShearsItem SHEARS;
+
+    @Shadow
+    @Final
+    public int id;
+
+    @Inject(method = "getPlacementMetadata", at = @At(value = "HEAD"), cancellable = true)
+    public void overridePlacedMeta(int meta, CallbackInfoReturnable<Integer> cir) {
+        /* Will eventually swap this for a more elegant fix */
+        if (this.id == 31) { // 31 = Grass Item ID
+            cir.setReturnValue(1);
+        }
+    }
 
     @Inject(method = "getAttackDamage", at = @At("HEAD"), cancellable = true)
     public void miscTweaks_getAttack(Entity arg, CallbackInfoReturnable<Integer> cir) {
